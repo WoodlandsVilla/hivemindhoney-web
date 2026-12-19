@@ -1,17 +1,142 @@
 {
- "site/_expo/static/js/web/__common-d6d1bc1fcf313601d410cd58f6a644b4.js": {
-  "base": "ghpages:_expo/static/js/web/__common-8adc0059af70f74e2f7ef3616273aa0a.js",
-  "patch": "patches/__common-d6d1bc1fcf313601d410cd58f6a644b4.js.bsdiff.b64",
-  "sha256": "09361a4bb98817e6b8761244533b304412a17058933a9b2c19d4198a7ca06a67"
+ "site/_expo/static/js/web/[id]-1f3f320ac396c5e78b6ee8e6b6f4426f.js": {
+  "base": "ghpages:_expo/static/js/web/[id]-b45caf01fa4c290f21776f7ef52d95ce.js",
+  "patch": "patches/[id]-1f3f320ac396c5e78b6ee8e6b6f4426f.js.bsdiff.b64",
+  "sha256": "46c6c69fe5d0ee6ff32049bcce1266f2cb7e9438da3ea8cb93adc9a84e351ef1"
  },
- "site/_expo/static/js/web/entry-7dcf3f9db213a7de0eb82083b2da428e.js": {
-  "base": "ghpages:_expo/static/js/web/entry-aedfed086c94be1f9311a388bc9646bb.js",
-  "patch": "patches/entry-7dcf3f9db213a7de0eb82083b2da428e.js.bsdiff.b64",
-  "sha256": "023aeb13de19087dcfacdfa3658d8ccf6d04069a216ef12f1c30b644ee864b6b"
+ "site/_expo/static/js/web/[id]-ede71268df6f719786ca569ef447b0ee.js": {
+  "base": "ghpages:_expo/static/js/web/[id]-b45caf01fa4c290f21776f7ef52d95ce.js",
+  "patch": "patches/[id]-ede71268df6f719786ca569ef447b0ee.js.bsdiff.b64",
+  "sha256": "c6f45bc9b6ec8bf9a7352f98cec4af0fc63a504ae67462090d6bec4a3124ec69"
  },
- "site/_expo/static/js/web/log-8ff036dce3e5edb94a416d462600bb93.js": {
-  "base": "ghpages:_expo/static/js/web/log-d1e4537ff00d3141e7f2dd4015581ea2.js",
-  "patch": "patches/log-8ff036dce3e5edb94a416d462600bb93.js.bsdiff.b64",
-  "sha256": "82cc75be499ebf6ace5d2b51d4255442ef210d93d33963a4ce0ae03b107165e4"
+ "site/_expo/static/js/web/[slug]-0208540de67badcbf94cbd56ef259756.js": {
+  "base": "ghpages:_expo/static/js/web/[slug]-a460b2b6e00526e1928cd9b0ca7addf5.js",
+  "patch": "patches/[slug]-0208540de67badcbf94cbd56ef259756.js.bsdiff.b64",
+  "sha256": "576fe5fb28f9a0a4f8b62e6a4e17b0f35d7329cd79ea5b2ae6e5fff9904173f3"
+ },
+ "site/_expo/static/js/web/__common-3451130bfe412504452235f1b2bacacb.js": {
+  "base": "ghpages:_expo/static/js/web/__common-d6d1bc1fcf313601d410cd58f6a644b4.js",
+  "patch": "patches/__common-3451130bfe412504452235f1b2bacacb.js.bsdiff.b64",
+  "sha256": "914f452e0132ed9e0d9b493dc765a1f2bdd9216735446530bee6ec2c8d9aa748"
+ },
+ "site/_expo/static/js/web/_layout-b7a6436d448c15c3dcd5d5027cfd111d.js": {
+  "base": "ghpages:_expo/static/js/web/_layout-c443633c7a33a5d895578224e67e098a.js",
+  "patch": "patches/_layout-b7a6436d448c15c3dcd5d5027cfd111d.js.bsdiff.b64",
+  "sha256": "bf012602f7026441cb7c6f899b6c86d7c705b20725a50bd0a888be775da57ea9"
+ },
+ "site/_expo/static/js/web/account-adf6ba2588327b20b2d922a801ddded6.js": {
+  "base": "ghpages:_expo/static/js/web/account-454f6c24aaeaee9681d4851ce06c10b8.js",
+  "patch": "patches/account-adf6ba2588327b20b2d922a801ddded6.js.bsdiff.b64",
+  "sha256": "9c7a77ac9cfba7ec2bcaaa9d1ae81cb140ae341eb78753ce6c57fbfd41187bcf"
+ },
+ "site/_expo/static/js/web/admin-63b733a20ceaf500ae0e10aeea92d7d5.js": {
+  "base": "ghpages:_expo/static/js/web/admin-45efcb76c867c4fd17db7e53c2c06c81.js",
+  "patch": "patches/admin-63b733a20ceaf500ae0e10aeea92d7d5.js.bsdiff.b64",
+  "sha256": "246e834d37dd1fa12d9478c3c3826c9271ac84c7e586a3c70edfb60ed04e5814"
+ },
+ "site/_expo/static/js/web/consent-5c30baa0b8c9487e7dadebc9bac3b8bd.js": {
+  "base": "ghpages:_expo/static/js/web/consent-5f693925a28c917803fedc76f5d4fa4f.js",
+  "patch": "patches/consent-5c30baa0b8c9487e7dadebc9bac3b8bd.js.bsdiff.b64",
+  "sha256": "0f6f00f0a09590e1dd348b7fd8c131aa95314929891811741e9c3563b980fd2f"
+ },
+ "site/_expo/static/js/web/credits-db5b63284c336d45aa2ebd08df7af3a0.js": {
+  "base": "ghpages:_expo/static/js/web/credits-d8dff93af43b4c8ac06920316d22db54.js",
+  "patch": "patches/credits-db5b63284c336d45aa2ebd08df7af3a0.js.bsdiff.b64",
+  "sha256": "a4e10cb95f9471e22fca530a1f63ef5e32a08775a2635cfd17cf3f46b9aec852"
+ },
+ "site/_expo/static/js/web/data-389934e0b04cf1f976c4d57e9ef042bf.js": {
+  "base": "ghpages:_expo/static/js/web/data-aa0b3537cf1458ff96c695e34510b0f2.js",
+  "patch": "patches/data-389934e0b04cf1f976c4d57e9ef042bf.js.bsdiff.b64",
+  "sha256": "bc10e1877715e8290acba668a3e234348cf0843a9e9658688e155d13a175f224"
+ },
+ "site/_expo/static/js/web/entry-1f4be05c9d4cd9566b0395dc27feca2e.js": {
+  "base": "ghpages:_expo/static/js/web/entry-7dcf3f9db213a7de0eb82083b2da428e.js",
+  "patch": "patches/entry-1f4be05c9d4cd9566b0395dc27feca2e.js.bsdiff.b64",
+  "sha256": "dcb6066cc7dfbfb8d9fe2d4be0bbc98b1bba5b644502dc80ee92e3d571e9fb65"
+ },
+ "site/_expo/static/js/web/exports-1c766b6ef38d49356b7c73361c936097.js": {
+  "base": "ghpages:_expo/static/js/web/exports-9ba997c5c4f3b499e046fa179e6478f7.js",
+  "patch": "patches/exports-1c766b6ef38d49356b7c73361c936097.js.bsdiff.b64",
+  "sha256": "292501c6b5505a0f3b379fecc4c393b04a803e726eb2d1cd910ae5d2263a304e"
+ },
+ "site/_expo/static/js/web/feeding-a1b3eddc6708a7c7e571a6164c541c9f.js": {
+  "base": "ghpages:_expo/static/js/web/feeding-e2ed53622dcf9a85a4d4368156125314.js",
+  "patch": "patches/feeding-a1b3eddc6708a7c7e571a6164c541c9f.js.bsdiff.b64",
+  "sha256": "c004354f14635f97fb595cd3610ea0e26dfe35921e5c886a4a037d5ab3022c1b"
+ },
+ "site/_expo/static/js/web/harvest-5194dde1e1d3cc60b6f21dec8b641483.js": {
+  "base": "ghpages:_expo/static/js/web/harvest-f293c4242e254202878e00463dd7db63.js",
+  "patch": "patches/harvest-5194dde1e1d3cc60b6f21dec8b641483.js.bsdiff.b64",
+  "sha256": "664006d65998b57d7aa0347caf2495af9cba0eb1328c326f9ebe0feef7f623dd"
+ },
+ "site/_expo/static/js/web/health-53179b28c4c085a878113da1ff5cecff.js": {
+  "base": "ghpages:_expo/static/js/web/health-ba17a7c7953ea26a1a9503e9240015ce.js",
+  "patch": "patches/health-53179b28c4c085a878113da1ff5cecff.js.bsdiff.b64",
+  "sha256": "171c643f9929350408fa31798557074e6d9aecf8ea9d1aab92c3615bfa31f541"
+ },
+ "site/_expo/static/js/web/inspect-d57ea804f7d859eb615472ef9a508960.js": {
+  "base": "ghpages:_expo/static/js/web/inspect-7344d0ac2b7497f5c405fd3dbb220d47.js",
+  "patch": "patches/inspect-d57ea804f7d859eb615472ef9a508960.js.bsdiff.b64",
+  "sha256": "5b27fb5e618667d6eee95d02d6ae7b69a33a264f4e762ccedb717c4b4973925a"
+ },
+ "site/_expo/static/js/web/log-8a65c1ed5d4c22fe39f6d771231615ac.js": {
+  "base": "ghpages:_expo/static/js/web/log-8ff036dce3e5edb94a416d462600bb93.js",
+  "patch": "patches/log-8a65c1ed5d4c22fe39f6d771231615ac.js.bsdiff.b64",
+  "sha256": "d84b4d9341706197ab7ee0fc16bf3fcda638c2adcc8e72de1ab4c881250d5bd5"
+ },
+ "site/_expo/static/js/web/map-d27e3ca963540153def44da9691b2d8e.js": {
+  "base": "ghpages:_expo/static/js/web/map-37479677e24c9345e1d1e7dc27c27af0.js",
+  "patch": "patches/map-d27e3ca963540153def44da9691b2d8e.js.bsdiff.b64",
+  "sha256": "a46caec36c594ce2559f3115b4b08b840eabf9ec2159834c9c57d0d91ad18e6f"
+ },
+ "site/_expo/static/js/web/more-dc260c4e43d59db05fd22a45aeec39e6.js": {
+  "base": "ghpages:_expo/static/js/web/more-252aef12c47559dfa706e5a2f2873707.js",
+  "patch": "patches/more-dc260c4e43d59db05fd22a45aeec39e6.js.bsdiff.b64",
+  "sha256": "0f6f31c500cdf763ba05136f9109284a46dce36fd1d9de47b15e8f424867e660"
+ },
+ "site/_expo/static/js/web/moves-0145d2773ff1c3f007e34041b4ee2f9a.js": {
+  "base": "ghpages:_expo/static/js/web/moves-da061e3faa8e3fa9e809ef94a39dce63.js",
+  "patch": "patches/moves-0145d2773ff1c3f007e34041b4ee2f9a.js.bsdiff.b64",
+  "sha256": "d1650527afc6c92600a7a8d2ba8b5f54c642c19a0c367e24e915a16fb9324d54"
+ },
+ "site/_expo/static/js/web/plans-b230febf6593ff53d88a67b6b99cb6a1.js": {
+  "base": "ghpages:_expo/static/js/web/plans-c84d1f227fcf3b19fd02e574748de9ac.js",
+  "patch": "patches/plans-b230febf6593ff53d88a67b6b99cb6a1.js.bsdiff.b64",
+  "sha256": "87e72ff4cdca24f700b18da39bdb11789a704dccce4cbe3d9574182150bb1cff"
+ },
+ "site/_expo/static/js/web/privacy-8f04af58b40cac8955466a01ccad0518.js": {
+  "base": "ghpages:_expo/static/js/web/privacy-510057373b26c4ff31745c18a3d4aed5.js",
+  "patch": "patches/privacy-8f04af58b40cac8955466a01ccad0518.js.bsdiff.b64",
+  "sha256": "91763349fe0dee69ed95d28947895b8d8c306aa944da68576c90ac2ad6cd15fa"
+ },
+ "site/_expo/static/js/web/queens-e8a31e398f18fe44626c43db7c37dbec.js": {
+  "base": "ghpages:_expo/static/js/web/queens-2d723793b2e68e2d7c1fab0fc56c4463.js",
+  "patch": "patches/queens-e8a31e398f18fe44626c43db7c37dbec.js.bsdiff.b64",
+  "sha256": "459110866e531bc11855dddf4fd9278f88c3561ecf507380df34ab96ad85f86e"
+ },
+ "site/_expo/static/js/web/region-d94038fd0ce9e92eebeb7f3fa5c827d4.js": {
+  "base": "ghpages:_expo/static/js/web/region-573537c72e87aef9867ad608ee92c8a6.js",
+  "patch": "patches/region-d94038fd0ce9e92eebeb7f3fa5c827d4.js.bsdiff.b64",
+  "sha256": "c4b21389df1e84c8af8c29ba7f340bd36b860862a9187d54302d3d0a4db37a10"
+ },
+ "site/_expo/static/js/web/request-data-5a1888b4f9c79b22a7af35a3a141fade.js": {
+  "base": "ghpages:_expo/static/js/web/request-data-7ecbc141601f19c7f18fe6ebbb176cce.js",
+  "patch": "patches/request-data-5a1888b4f9c79b22a7af35a3a141fade.js.bsdiff.b64",
+  "sha256": "d42bf89e6bcd40c074d620c26696a037f737b1b80a64d4476806cbabb854c943"
+ },
+ "site/_expo/static/js/web/sign-in-4c3cd75add4a037255097cf84fe92039.js": {
+  "base": "ghpages:_expo/static/js/web/sign-in-6443453551b160c455acfbc1053d8b41.js",
+  "patch": "patches/sign-in-4c3cd75add4a037255097cf84fe92039.js.bsdiff.b64",
+  "sha256": "73cbe0053ab24b70c5dd55367a2d315979f2aac4fabf29527b3ee3470ba9764a"
+ },
+ "site/_expo/static/js/web/terms-10580ea807bbf5f808cf6267f3463c43.js": {
+  "base": "ghpages:_expo/static/js/web/terms-8cba8dfed004df47eb333b2f89a19573.js",
+  "patch": "patches/terms-10580ea807bbf5f808cf6267f3463c43.js.bsdiff.b64",
+  "sha256": "b4e43efb2de0a582c55e34429d1b0bfab4c06493ae63f18d96bb857034c4cd0c"
+ },
+ "site/_expo/static/js/web/today-b0d9f60bbf0a71650f864270f3929edb.js": {
+  "base": "ghpages:_expo/static/js/web/today-db73d8fc48f383e717e7f919d71d83c7.js",
+  "patch": "patches/today-b0d9f60bbf0a71650f864270f3929edb.js.bsdiff.b64",
+  "sha256": "8306b4b6148ff8a683ee7ff3ce2cb20de24998e456d9fcf1a2e58f2796a0bb4c"
  }
 }
