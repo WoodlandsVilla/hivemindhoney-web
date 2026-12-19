@@ -17,7 +17,7 @@ jobs:
       - name: Fetch the previous published site (pinned gh-pages commit) as the base
         run: |
           git init -q /tmp/ghp
-          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git f31961769b1fbc65eba343857f89df95aba05d90
+          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git b82622f6126dcc6f86f9cc9d262525300ad442fa
           git -C /tmp/ghp checkout -q FETCH_HEAD
       - name: Assemble site
         run: |
@@ -44,7 +44,7 @@ jobs:
               assert hashlib.sha256(data).hexdigest() == info["sha256"], rel
               put(rel[len("site/"):], data)
           open(os.path.join(out, ".nojekyll"), "a").close()
-          stale = json.loads("[\"_expo/static/js/web/entry-1e6d98fc04730532c73c801a5e471069.js\", \"_expo/static/js/web/log-0c8051744c027ded5d679f0be3ff857c.js\"]")
+          stale = json.loads("[\"_expo/static/js/web/__common-8adc0059af70f74e2f7ef3616273aa0a.js\", \"_expo/static/js/web/entry-aedfed086c94be1f9311a388bc9646bb.js\", \"_expo/static/js/web/log-d1e4537ff00d3141e7f2dd4015581ea2.js\"]")
           for s in stale:
               sp = os.path.join(out, s)
               if os.path.exists(sp):
@@ -58,7 +58,7 @@ jobs:
                   count += 1
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "23dba7278ba1746c4f0df0bcb3e7f080a6095f942fe2efbacaa3e29dac036da1"
+          expected = "dd35665bc943dbd16a673d6aa9f83cadae9c7c48311e63e2cac224ddc9cabd05"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
           print("files", count, "digest", digest, "cname", cname)
           if count != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
