@@ -8,5 +8,10 @@
   "base": "preview:site/_expo/static/js/web/entry-af5581a7f599d0fc9526c559127d68cd.js",
   "patch": "patches/entry-94aacac75ee2cdb98e7bd57fc6b6163a.js.bsdiff.b64",
   "sha256": "a62a2b86ff68d740ecc6cb96833f9a1f8dcaab365baa51fa5ef63cbd6c199886"
+ },
+ "site/_expo/static/js/web/_layout-09376a806a843503554962a0f829f356.js": {
+  "base": "preview:site/_expo/static/js/web/_layout-00a6c48758df7fc66ec3b4c4b90bbf7f.js",
+  "patch": "patches/_layout-09376a806a843503554962a0f829f356.js.bsdiff.b64",
+  "sha256": "3b8fadb9621da5e91267f03c810913dc256ee734c3fac2340e10593117669293"
  }
 }

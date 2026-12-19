@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: gh-pages
   cancel-in-progress: false
@@ -21,10 +22,41 @@ jobs:
         run: |
           python3 -m pip install -q bsdiff4
           python3 - <<'PY'
-          import base64, hashlib, json, os, shutil
+          import base64, hashlib, json, os
           import bsdiff4
           out = "/tmp/_site"
           os.makedirs(out, exist_ok=True)
+          # Preview files replaced by this root-path build (old bundle names, old index/404).
+          skip = set("""
+          site/404.html
+          site/_expo/static/js/web/[id]-8007e78d1e2ed019f3f38d56a05d7210.js
+          site/_expo/static/js/web/[id]-af07bb315e843dde1b0fcfc7cec95301.js
+          site/_expo/static/js/web/[slug]-ffefd66876f47b7a53ab859c873295b4.js
+          site/_expo/static/js/web/__common-c5798f8086617a709f9da1794d84cce6.js
+          site/_expo/static/js/web/_layout-00a6c48758df7fc66ec3b4c4b90bbf7f.js
+          site/_expo/static/js/web/account-9cf594d432092d7da1a4b156e5ccb854.js
+          site/_expo/static/js/web/admin-d1b6bd55aead47f960e584ed2662068b.js
+          site/_expo/static/js/web/consent-d3e433170c9393d37c831666835297ff.js
+          site/_expo/static/js/web/credits-cac9cb3d58a92c9db1433830eb2e6cdb.js
+          site/_expo/static/js/web/data-3168d4761806e827a21858cadcc7823d.js
+          site/_expo/static/js/web/entry-af5581a7f599d0fc9526c559127d68cd.js
+          site/_expo/static/js/web/exports-5d51ed6dd3d5033c02a5c4cdd0a95d67.js
+          site/_expo/static/js/web/feeding-73be44938ea3c25e52913be44178e730.js
+          site/_expo/static/js/web/harvest-c9a9ff4beb2f6cab2d708238d14252dc.js
+          site/_expo/static/js/web/health-83934691314c38c8ba0431388733e79d.js
+          site/_expo/static/js/web/inspect-ccb70fdeac297ef47cf2ad4fe8c464e3.js
+          site/_expo/static/js/web/more-4333837dbf56d42ddabb8164365c46d9.js
+          site/_expo/static/js/web/moves-e939eab27d8c3c6d7e5cc1a8adde855b.js
+          site/_expo/static/js/web/plans-94dc42774ba3013e197f30a7081d9bdc.js
+          site/_expo/static/js/web/privacy-a766383162903323c757246cdbe20835.js
+          site/_expo/static/js/web/queens-e8654d921ca043d202c518fc8c4ab100.js
+          site/_expo/static/js/web/region-a5813b0887ec32e6262963c3b6ebe499.js
+          site/_expo/static/js/web/request-data-c9f53a4ea81e0ce85880102ec0cea1e3.js
+          site/_expo/static/js/web/sign-in-bd7ffc376635b1d1a4f36c6d1ebbf7d9.js
+          site/_expo/static/js/web/terms-07a2bea4e928a247d3823657be3f75d0.js
+          site/_expo/static/js/web/today-62cf3a46837a32ff4ddaa0920e3c5224.js
+          site/index.html
+          """.split())
           def decode(p):
               d = open(p, "rb").read()
               return base64.b64decode(d) if p.endswith(".b64") else d
@@ -36,14 +68,22 @@ jobs:
               for f in fn:
                   p = os.path.join(dp, f)
                   put(os.path.relpath(p, "site"), open(p, "rb").read())
-          for line in open("reuse-from-preview.txt"):
-              src = line.strip()
-              if not src:
-                  continue
+          reused = 0
+          if os.path.exists("reuse-from-preview.txt"):
+              sources = [l.strip() for l in open("reuse-from-preview.txt") if l.strip()]
+          else:
+              sources = []
+              for dp, dn, fn in os.walk("/tmp/preview/site"):
+                  for f in fn:
+                      src = "site/" + os.path.relpath(os.path.join(dp, f), "/tmp/preview/site")
+                      if src not in skip:
+                          sources.append(src)
+          for src in sources:
               rel = src[len("site/"):]
               if rel.endswith(".b64"):
                   rel = rel[:-4]
               put(rel, decode(os.path.join("/tmp/preview", src)))
+              reused += 1
           for rel, info in json.load(open("patches.json")).items():
               base = decode(os.path.join("/tmp/preview", info["base"].split(":", 1)[1]))
               patch = base64.b64decode(open(info["patch"], "rb").read())
@@ -51,22 +91,36 @@ jobs:
           open(os.path.join(out, ".nojekyll"), "a").close()
           bad = 0
           seen = set()
-          for line in open("manifest.sha256"):
-              h, sz, rel = line.rstrip("\n").split("  ", 2)
-              seen.add(rel)
-              p = os.path.join(out, rel)
-              if not os.path.exists(p):
-                  print("MISSING", rel); bad += 1; continue
-              d = open(p, "rb").read()
-              if hashlib.sha256(d).hexdigest() != h or len(d) != int(sz):
-                  print("MISMATCH", rel); bad += 1
-          extra = []
-          for dp, dn, fn in os.walk(out):
-              for f in fn:
-                  rel = os.path.relpath(os.path.join(dp, f), out)
-                  if rel not in seen: extra.append(rel)
-          print("files", len(seen), "bad", bad, "extra", extra)
-          if bad or extra:
+          rows = []
+          if os.path.exists("manifest.sha256"):
+              for line in open("manifest.sha256"):
+                  h, sz, rel = line.rstrip("\n").split("  ", 2)
+                  seen.add(rel)
+                  rows.append(rel + "\0" + h)
+                  p = os.path.join(out, rel)
+                  if not os.path.exists(p):
+                      print("MISSING", rel); bad += 1; continue
+                  d = open(p, "rb").read()
+                  if hashlib.sha256(d).hexdigest() != h or len(d) != int(sz):
+                      print("MISMATCH", rel); bad += 1
+              extra = []
+              for dp, dn, fn in os.walk(out):
+                  for f in fn:
+                      rel = os.path.relpath(os.path.join(dp, f), out)
+                      if rel not in seen: extra.append(rel)
+          else:
+              extra = []
+              for dp, dn, fn in os.walk(out):
+                  for f in fn:
+                      rel = os.path.relpath(os.path.join(dp, f), out)
+                      seen.add(rel)
+                      rows.append(rel + "\0" + hashlib.sha256(open(os.path.join(dp, f), "rb").read()).hexdigest())
+          rows.sort()
+          digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
+          expected = "51d917215c5ad13d5f36014897dd4588e7bc3c77b0bc72a2885220266100aefc"
+          cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
+          print("reused", reused, "files", len(seen), "bad", bad, "extra", extra, "digest", digest, "cname", cname)
+          if bad or extra or len(seen) != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
               raise SystemExit(1)
           PY
       - name: Push to gh-pages
@@ -78,3 +132,33 @@ jobs:
           git add -A
           git commit -q -m "Built www.hivemindhoney.co.uk site"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+      - name: Enable GitHub Pages from gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="https://api.github.com/repos/${{ github.repository }}/pages"
+          code=$(curl -sS -o /tmp/pages-post.json -w "%{http_code}" -X POST "$api" \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d '{"source":{"branch":"gh-pages","path":"/"}}')
+          echo "POST pages -> $code"; cat /tmp/pages-post.json; echo
+          if [ "$code" != "201" ] && [ "$code" != "204" ] && [ "$code" != "409" ]; then
+            echo "Pages could not be enabled automatically (HTTP $code)."
+          fi
+          code=$(curl -sS -o /tmp/pages-get.json -w "%{http_code}" "$api" \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json")
+          echo "GET pages -> $code"; cat /tmp/pages-get.json; echo
+          if [ "$code" = "200" ]; then
+            cname=$(python3 -c "import json;print(json.load(open('/tmp/pages-get.json')).get('cname') or '')")
+            if [ "$cname" != "www.hivemindhoney.co.uk" ]; then
+              code=$(curl -sS -o /tmp/pages-put.json -w "%{http_code}" -X PUT "$api" \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                -d '{"cname":"www.hivemindhoney.co.uk","source":{"branch":"gh-pages","path":"/"}}')
+              echo "PUT pages cname -> $code"; cat /tmp/pages-put.json; echo
+            else
+              echo "cname already www.hivemindhoney.co.uk"
+            fi
+            curl -sS "$api" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"; echo
+          else
+            echo "GitHub Pages is not enabled yet. Enable it in Settings -> Pages (branch gh-pages, folder /)."
+          fi
