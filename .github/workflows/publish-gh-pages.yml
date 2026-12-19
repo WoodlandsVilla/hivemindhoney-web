@@ -18,6 +18,11 @@ jobs:
         run: |
           git clone -q https://github.com/WoodlandsVilla/beachlannair-preview.git /tmp/preview
           git -C /tmp/preview checkout -q 3bf90b47dff620c1a93862392828ff551674e64a
+      - name: Fetch the previous published site (pinned gh-pages commit) as a patch base
+        run: |
+          git init -q /tmp/ghp
+          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git 5d853a4ad091644521584710e7052a368232163e
+          git -C /tmp/ghp checkout -q FETCH_HEAD
       - name: Assemble site
         run: |
           python3 -m pip install -q bsdiff4
@@ -85,10 +90,16 @@ jobs:
               put(rel, decode(os.path.join("/tmp/preview", src)))
               reused += 1
           for rel, info in json.load(open("patches.json")).items():
-              base = decode(os.path.join("/tmp/preview", info["base"].split(":", 1)[1]))
+              kind, base_path = info["base"].split(":", 1)
+              base = decode(os.path.join("/tmp/ghp" if kind == "ghpages" else "/tmp/preview", base_path))
               patch = base64.b64decode(open(info["patch"], "rb").read())
               put(rel[len("site/"):], bsdiff4.patch(base, patch))
           open(os.path.join(out, ".nojekyll"), "a").close()
+          # Bundles from the previous build that this build replaces.
+          for stale in ["_expo/static/js/web/plans-8cf35f4ccf4d25b4c0c773b54994d922.js", "_expo/static/js/web/sign-in-7081ec305c7419f5074426bc1eb6acfb.js"]:
+              sp = os.path.join(out, stale)
+              if os.path.exists(sp):
+                  os.remove(sp)
           bad = 0
           seen = set()
           rows = []
@@ -117,7 +128,7 @@ jobs:
                       rows.append(rel + "\0" + hashlib.sha256(open(os.path.join(dp, f), "rb").read()).hexdigest())
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "51d917215c5ad13d5f36014897dd4588e7bc3c77b0bc72a2885220266100aefc"
+          expected = "227aa8b9aef81e98b46d0e227629371680569c27172073d1b34edfcd9fec7dc6"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
           print("reused", reused, "files", len(seen), "bad", bad, "extra", extra, "digest", digest, "cname", cname)
           if bad or extra or len(seen) != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
