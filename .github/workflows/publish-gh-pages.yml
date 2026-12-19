@@ -14,124 +14,54 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the public preview build (identical compiled assets, pinned commit)
-        run: |
-          git clone -q https://github.com/WoodlandsVilla/beachlannair-preview.git /tmp/preview
-          git -C /tmp/preview checkout -q 3bf90b47dff620c1a93862392828ff551674e64a
-      - name: Fetch the previous published site (pinned gh-pages commit) as a patch base
+      - name: Fetch the previous published site (pinned gh-pages commit) as the base
         run: |
           git init -q /tmp/ghp
-          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git 5d853a4ad091644521584710e7052a368232163e
+          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git 64a2359d909f2abb876987374b5305b8916deb1a
           git -C /tmp/ghp checkout -q FETCH_HEAD
       - name: Assemble site
         run: |
           python3 -m pip install -q bsdiff4
           python3 - <<'PY'
-          import base64, hashlib, json, os
+          import base64, hashlib, json, os, shutil
           import bsdiff4
           out = "/tmp/_site"
-          os.makedirs(out, exist_ok=True)
-          # Preview files replaced by this root-path build (old bundle names, old index/404).
-          skip = set("""
-          site/404.html
-          site/_expo/static/js/web/[id]-8007e78d1e2ed019f3f38d56a05d7210.js
-          site/_expo/static/js/web/[id]-af07bb315e843dde1b0fcfc7cec95301.js
-          site/_expo/static/js/web/[slug]-ffefd66876f47b7a53ab859c873295b4.js
-          site/_expo/static/js/web/__common-c5798f8086617a709f9da1794d84cce6.js
-          site/_expo/static/js/web/_layout-00a6c48758df7fc66ec3b4c4b90bbf7f.js
-          site/_expo/static/js/web/account-9cf594d432092d7da1a4b156e5ccb854.js
-          site/_expo/static/js/web/admin-d1b6bd55aead47f960e584ed2662068b.js
-          site/_expo/static/js/web/consent-d3e433170c9393d37c831666835297ff.js
-          site/_expo/static/js/web/credits-cac9cb3d58a92c9db1433830eb2e6cdb.js
-          site/_expo/static/js/web/data-3168d4761806e827a21858cadcc7823d.js
-          site/_expo/static/js/web/entry-af5581a7f599d0fc9526c559127d68cd.js
-          site/_expo/static/js/web/exports-5d51ed6dd3d5033c02a5c4cdd0a95d67.js
-          site/_expo/static/js/web/feeding-73be44938ea3c25e52913be44178e730.js
-          site/_expo/static/js/web/harvest-c9a9ff4beb2f6cab2d708238d14252dc.js
-          site/_expo/static/js/web/health-83934691314c38c8ba0431388733e79d.js
-          site/_expo/static/js/web/inspect-ccb70fdeac297ef47cf2ad4fe8c464e3.js
-          site/_expo/static/js/web/more-4333837dbf56d42ddabb8164365c46d9.js
-          site/_expo/static/js/web/moves-e939eab27d8c3c6d7e5cc1a8adde855b.js
-          site/_expo/static/js/web/plans-94dc42774ba3013e197f30a7081d9bdc.js
-          site/_expo/static/js/web/privacy-a766383162903323c757246cdbe20835.js
-          site/_expo/static/js/web/queens-e8654d921ca043d202c518fc8c4ab100.js
-          site/_expo/static/js/web/region-a5813b0887ec32e6262963c3b6ebe499.js
-          site/_expo/static/js/web/request-data-c9f53a4ea81e0ce85880102ec0cea1e3.js
-          site/_expo/static/js/web/sign-in-bd7ffc376635b1d1a4f36c6d1ebbf7d9.js
-          site/_expo/static/js/web/terms-07a2bea4e928a247d3823657be3f75d0.js
-          site/_expo/static/js/web/today-62cf3a46837a32ff4ddaa0920e3c5224.js
-          site/index.html
-          """.split())
-          def decode(p):
-              d = open(p, "rb").read()
-              return base64.b64decode(d) if p.endswith(".b64") else d
+          if os.path.exists(out):
+              shutil.rmtree(out)
+          shutil.copytree("/tmp/ghp", out, ignore=shutil.ignore_patterns(".git"))
           def put(rel, data):
               dst = os.path.join(out, rel)
               os.makedirs(os.path.dirname(dst), exist_ok=True)
               open(dst, "wb").write(data)
-          for dp, dn, fn in os.walk("site"):
-              for f in fn:
-                  p = os.path.join(dp, f)
-                  put(os.path.relpath(p, "site"), open(p, "rb").read())
-          reused = 0
-          if os.path.exists("reuse-from-preview.txt"):
-              sources = [l.strip() for l in open("reuse-from-preview.txt") if l.strip()]
-          else:
-              sources = []
-              for dp, dn, fn in os.walk("/tmp/preview/site"):
-                  for f in fn:
-                      src = "site/" + os.path.relpath(os.path.join(dp, f), "/tmp/preview/site")
-                      if src not in skip:
-                          sources.append(src)
-          for src in sources:
-              rel = src[len("site/"):]
-              if rel.endswith(".b64"):
-                  rel = rel[:-4]
-              put(rel, decode(os.path.join("/tmp/preview", src)))
-              reused += 1
+          for name in ["index.html", "404.html"]:
+              put(name, open(os.path.join("site", name), "rb").read())
           for rel, info in json.load(open("patches.json")).items():
               kind, base_path = info["base"].split(":", 1)
-              base = decode(os.path.join("/tmp/ghp" if kind == "ghpages" else "/tmp/preview", base_path))
+              assert kind == "ghpages", kind
+              base = open(os.path.join("/tmp/ghp", base_path), "rb").read()
               patch = base64.b64decode(open(info["patch"], "rb").read())
-              put(rel[len("site/"):], bsdiff4.patch(base, patch))
+              data = bsdiff4.patch(base, patch)
+              assert hashlib.sha256(data).hexdigest() == info["sha256"], rel
+              put(rel[len("site/"):], data)
           open(os.path.join(out, ".nojekyll"), "a").close()
-          # Bundles from the previous build that this build replaces.
-          for stale in ["_expo/static/js/web/plans-8cf35f4ccf4d25b4c0c773b54994d922.js", "_expo/static/js/web/sign-in-7081ec305c7419f5074426bc1eb6acfb.js"]:
-              sp = os.path.join(out, stale)
+          stale = json.loads("[\"_expo/static/js/web/[id]-3b3aee0d5c57967b92dbd4673e597ee4.js\",\"_expo/static/js/web/[id]-42e3e6ec1b354f161c7e6effb7960141.js\",\"_expo/static/js/web/[slug]-086d1b1ee1930b52966a55280c4a1c83.js\",\"_expo/static/js/web/__common-8072e3a89d059c4a282a398bd979b2da.js\",\"_expo/static/js/web/_layout-09376a806a843503554962a0f829f356.js\",\"_expo/static/js/web/account-07792981da3b93cb058566f03f74b156.js\",\"_expo/static/js/web/admin-e0c5700ef00de1feb4ff0e36ffe34e6d.js\",\"_expo/static/js/web/consent-4488c92c5c2c0ee1b76a2870d4596e62.js\",\"_expo/static/js/web/credits-c8bd7a6f85cde0d23647613c52c9fe29.js\",\"_expo/static/js/web/data-a11e9cfbcedc3210f61508b192fef33c.js\",\"_expo/static/js/web/entry-16fe36a520a42f867c454f809ec24187.js\",\"_expo/static/js/web/exports-d347a835e6f80044eac166270809f24c.js\",\"_expo/static/js/web/feeding-a4a44247ca68dd90b1dfc80ff0daaa2c.js\",\"_expo/static/js/web/flora-ad1a7cb645fffa152aa46ddf459079bc.js\",\"_expo/static/js/web/harvest-7e4234e37aff4ac1090103f6996a2534.js\",\"_expo/static/js/web/health-fb4b8a18d04632b3589830852f2cf9d9.js\",\"_expo/static/js/web/inspect-717c82805865d24103ba4b53664a0c9e.js\",\"_expo/static/js/web/log-95838707f7ed98c34add43c14a2ece01.js\",\"_expo/static/js/web/map-5b84b99d573202555c2d5bfb0cbf7163.js\",\"_expo/static/js/web/more-55c0f755a24055d833f9b81c2d7c1268.js\",\"_expo/static/js/web/moves-9e5b401b5613fcac5c2e336d51ef4919.js\",\"_expo/static/js/web/plans-714c52bf78c9ddb319050478fe1c32ba.js\",\"_expo/static/js/web/privacy-096d00191ba8ac0b3b7cc89b11c3d3da.js\",\"_expo/static/js/web/queens-726f3499ce4622fbd6ccc0609b427d0c.js\",\"_expo/static/js/web/region-5e6effeb8d588a2ef96b933a5251fca6.js\",\"_expo/static/js/web/request-data-dc4d9904df343bbab5d75b626c591593.js\",\"_expo/static/js/web/sign-in-a00b2694f94b64f3bc196da9c8e2143b.js\",\"_expo/static/js/web/terms-d7d945fa8c26c797c200c891bae18377.js\",\"_expo/static/js/web/today-960af10f23af58972ae6dc693ff945da.js\"]")
+          for s in stale:
+              sp = os.path.join(out, s)
               if os.path.exists(sp):
                   os.remove(sp)
-          bad = 0
-          seen = set()
           rows = []
-          if os.path.exists("manifest.sha256"):
-              for line in open("manifest.sha256"):
-                  h, sz, rel = line.rstrip("\n").split("  ", 2)
-                  seen.add(rel)
-                  rows.append(rel + "\0" + h)
-                  p = os.path.join(out, rel)
-                  if not os.path.exists(p):
-                      print("MISSING", rel); bad += 1; continue
-                  d = open(p, "rb").read()
-                  if hashlib.sha256(d).hexdigest() != h or len(d) != int(sz):
-                      print("MISMATCH", rel); bad += 1
-              extra = []
-              for dp, dn, fn in os.walk(out):
-                  for f in fn:
-                      rel = os.path.relpath(os.path.join(dp, f), out)
-                      if rel not in seen: extra.append(rel)
-          else:
-              extra = []
-              for dp, dn, fn in os.walk(out):
-                  for f in fn:
-                      rel = os.path.relpath(os.path.join(dp, f), out)
-                      seen.add(rel)
-                      rows.append(rel + "\0" + hashlib.sha256(open(os.path.join(dp, f), "rb").read()).hexdigest())
+          count = 0
+          for dp, dn, fn in os.walk(out):
+              for f in fn:
+                  rel = os.path.relpath(os.path.join(dp, f), out)
+                  rows.append(rel + "\0" + hashlib.sha256(open(os.path.join(dp, f), "rb").read()).hexdigest())
+                  count += 1
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "227aa8b9aef81e98b46d0e227629371680569c27172073d1b34edfcd9fec7dc6"
+          expected = "0a65f95570686c617b2d249d84cdce074a20a1133a38ada87531ead34267018e"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
-          print("reused", reused, "files", len(seen), "bad", bad, "extra", extra, "digest", digest, "cname", cname)
-          if bad or extra or len(seen) != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
+          print("files", count, "digest", digest, "cname", cname)
+          if count != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
               raise SystemExit(1)
           PY
       - name: Push to gh-pages
