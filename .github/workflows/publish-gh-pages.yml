@@ -17,7 +17,7 @@ jobs:
       - name: Fetch the previous published site (pinned gh-pages commit) as the base
         run: |
           git init -q /tmp/ghp
-          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git 64a2359d909f2abb876987374b5305b8916deb1a
+          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git f31961769b1fbc65eba343857f89df95aba05d90
           git -C /tmp/ghp checkout -q FETCH_HEAD
       - name: Assemble site
         run: |
@@ -44,7 +44,7 @@ jobs:
               assert hashlib.sha256(data).hexdigest() == info["sha256"], rel
               put(rel[len("site/"):], data)
           open(os.path.join(out, ".nojekyll"), "a").close()
-          stale = json.loads("[\"_expo/static/js/web/[id]-3b3aee0d5c57967b92dbd4673e597ee4.js\",\"_expo/static/js/web/[id]-42e3e6ec1b354f161c7e6effb7960141.js\",\"_expo/static/js/web/[slug]-086d1b1ee1930b52966a55280c4a1c83.js\",\"_expo/static/js/web/__common-8072e3a89d059c4a282a398bd979b2da.js\",\"_expo/static/js/web/_layout-09376a806a843503554962a0f829f356.js\",\"_expo/static/js/web/account-07792981da3b93cb058566f03f74b156.js\",\"_expo/static/js/web/admin-e0c5700ef00de1feb4ff0e36ffe34e6d.js\",\"_expo/static/js/web/consent-4488c92c5c2c0ee1b76a2870d4596e62.js\",\"_expo/static/js/web/credits-c8bd7a6f85cde0d23647613c52c9fe29.js\",\"_expo/static/js/web/data-a11e9cfbcedc3210f61508b192fef33c.js\",\"_expo/static/js/web/entry-16fe36a520a42f867c454f809ec24187.js\",\"_expo/static/js/web/exports-d347a835e6f80044eac166270809f24c.js\",\"_expo/static/js/web/feeding-a4a44247ca68dd90b1dfc80ff0daaa2c.js\",\"_expo/static/js/web/flora-ad1a7cb645fffa152aa46ddf459079bc.js\",\"_expo/static/js/web/harvest-7e4234e37aff4ac1090103f6996a2534.js\",\"_expo/static/js/web/health-fb4b8a18d04632b3589830852f2cf9d9.js\",\"_expo/static/js/web/inspect-717c82805865d24103ba4b53664a0c9e.js\",\"_expo/static/js/web/log-95838707f7ed98c34add43c14a2ece01.js\",\"_expo/static/js/web/map-5b84b99d573202555c2d5bfb0cbf7163.js\",\"_expo/static/js/web/more-55c0f755a24055d833f9b81c2d7c1268.js\",\"_expo/static/js/web/moves-9e5b401b5613fcac5c2e336d51ef4919.js\",\"_expo/static/js/web/plans-714c52bf78c9ddb319050478fe1c32ba.js\",\"_expo/static/js/web/privacy-096d00191ba8ac0b3b7cc89b11c3d3da.js\",\"_expo/static/js/web/queens-726f3499ce4622fbd6ccc0609b427d0c.js\",\"_expo/static/js/web/region-5e6effeb8d588a2ef96b933a5251fca6.js\",\"_expo/static/js/web/request-data-dc4d9904df343bbab5d75b626c591593.js\",\"_expo/static/js/web/sign-in-a00b2694f94b64f3bc196da9c8e2143b.js\",\"_expo/static/js/web/terms-d7d945fa8c26c797c200c891bae18377.js\",\"_expo/static/js/web/today-960af10f23af58972ae6dc693ff945da.js\"]")
+          stale = json.loads("[\"_expo/static/js/web/entry-1e6d98fc04730532c73c801a5e471069.js\", \"_expo/static/js/web/log-0c8051744c027ded5d679f0be3ff857c.js\"]")
           for s in stale:
               sp = os.path.join(out, s)
               if os.path.exists(sp):
@@ -58,7 +58,7 @@ jobs:
                   count += 1
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "0a65f95570686c617b2d249d84cdce074a20a1133a38ada87531ead34267018e"
+          expected = "23dba7278ba1746c4f0df0bcb3e7f080a6095f942fe2efbacaa3e29dac036da1"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
           print("files", count, "digest", digest, "cname", cname)
           if count != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
