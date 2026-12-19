@@ -1,0 +1,12 @@
+{
+ "site/_expo/static/js/web/__common-e1028926ab95ccb0533eb50989d712a2.js": {
+  "base": "preview:site/_expo/static/js/web/__common-c5798f8086617a709f9da1794d84cce6.js",
+  "patch": "patches/__common-e1028926ab95ccb0533eb50989d712a2.js.bsdiff.b64",
+  "sha256": "051a061e1af0bc6c0ffd7ef2c63cf271c098fe0ea8bf720a43bfefce2b05e9d0"
+ },
+ "site/_expo/static/js/web/entry-94aacac75ee2cdb98e7bd57fc6b6163a.js": {
+  "base": "preview:site/_expo/static/js/web/entry-af5581a7f599d0fc9526c559127d68cd.js",
+  "patch": "patches/entry-94aacac75ee2cdb98e7bd57fc6b6163a.js.bsdiff.b64",
+  "sha256": "a62a2b86ff68d740ecc6cb96833f9a1f8dcaab365baa51fa5ef63cbd6c199886"
+ }
+}

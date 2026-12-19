@@ -1,0 +1,80 @@
+name: Publish gh-pages branch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the public preview build (identical compiled assets, pinned commit)
+        run: |
+          git clone -q https://github.com/WoodlandsVilla/beachlannair-preview.git /tmp/preview
+          git -C /tmp/preview checkout -q 3bf90b47dff620c1a93862392828ff551674e64a
+      - name: Assemble site
+        run: |
+          python3 -m pip install -q bsdiff4
+          python3 - <<'PY'
+          import base64, hashlib, json, os, shutil
+          import bsdiff4
+          out = "/tmp/_site"
+          os.makedirs(out, exist_ok=True)
+          def decode(p):
+              d = open(p, "rb").read()
+              return base64.b64decode(d) if p.endswith(".b64") else d
+          def put(rel, data):
+              dst = os.path.join(out, rel)
+              os.makedirs(os.path.dirname(dst), exist_ok=True)
+              open(dst, "wb").write(data)
+          for dp, dn, fn in os.walk("site"):
+              for f in fn:
+                  p = os.path.join(dp, f)
+                  put(os.path.relpath(p, "site"), open(p, "rb").read())
+          for line in open("reuse-from-preview.txt"):
+              src = line.strip()
+              if not src:
+                  continue
+              rel = src[len("site/"):]
+              if rel.endswith(".b64"):
+                  rel = rel[:-4]
+              put(rel, decode(os.path.join("/tmp/preview", src)))
+          for rel, info in json.load(open("patches.json")).items():
+              base = decode(os.path.join("/tmp/preview", info["base"].split(":", 1)[1]))
+              patch = base64.b64decode(open(info["patch"], "rb").read())
+              put(rel[len("site/"):], bsdiff4.patch(base, patch))
+          open(os.path.join(out, ".nojekyll"), "a").close()
+          bad = 0
+          seen = set()
+          for line in open("manifest.sha256"):
+              h, sz, rel = line.rstrip("\n").split("  ", 2)
+              seen.add(rel)
+              p = os.path.join(out, rel)
+              if not os.path.exists(p):
+                  print("MISSING", rel); bad += 1; continue
+              d = open(p, "rb").read()
+              if hashlib.sha256(d).hexdigest() != h or len(d) != int(sz):
+                  print("MISMATCH", rel); bad += 1
+          extra = []
+          for dp, dn, fn in os.walk(out):
+              for f in fn:
+                  rel = os.path.relpath(os.path.join(dp, f), out)
+                  if rel not in seen: extra.append(rel)
+          print("files", len(seen), "bad", bad, "extra", extra)
+          if bad or extra:
+              raise SystemExit(1)
+          PY
+      - name: Push to gh-pages
+        run: |
+          cd /tmp/_site
+          git init -q -b gh-pages
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Built www.hivemindhoney.co.uk site"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
