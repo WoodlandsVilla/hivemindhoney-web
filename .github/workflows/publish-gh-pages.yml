@@ -17,7 +17,7 @@ jobs:
       - name: Fetch the previous published site (pinned gh-pages commit) as the base
         run: |
           git init -q /tmp/ghp
-          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git 0051af8c5c4bb53ad03647d6fe31effad51b9eff
+          git -C /tmp/ghp fetch -q --depth 1 https://github.com/WoodlandsVilla/hivemindhoney-web.git bac5d32190f4685a438d2f353f7560a711fdc57a
           git -C /tmp/ghp checkout -q FETCH_HEAD
       - name: Assemble site
         run: |
@@ -33,7 +33,7 @@ jobs:
               dst = os.path.join(out, rel)
               os.makedirs(os.path.dirname(dst), exist_ok=True)
               open(dst, "wb").write(data)
-          for name in ["index.html", "404.html"]:
+          for name in ["index.html", "404.html", "manifest.webmanifest"]:
               put(name, open(os.path.join("site", name), "rb").read())
           for rel, info in json.load(open("patches.json")).items():
               kind, base_path = info["base"].split(":", 1)
@@ -44,7 +44,7 @@ jobs:
               assert hashlib.sha256(data).hexdigest() == info["sha256"], rel
               put(rel[len("site/"):], data)
           open(os.path.join(out, ".nojekyll"), "a").close()
-          stale = json.loads("[\"_expo/static/js/web/__common-3451130bfe412504452235f1b2bacacb.js\", \"_expo/static/js/web/entry-1f4be05c9d4cd9566b0395dc27feca2e.js\"]")
+          stale = json.loads("[\"_expo/static/js/web/[id]-ede71268df6f719786ca569ef447b0ee.js\", \"_expo/static/js/web/__common-ce6f21209ce977e473e29db9170e1bb2.js\", \"_expo/static/js/web/_layout-7db9d72ce07045ede85f72b31eb43f6e.js\", \"_expo/static/js/web/_layout-b7a6436d448c15c3dcd5d5027cfd111d.js\", \"_expo/static/js/web/account-adf6ba2588327b20b2d922a801ddded6.js\", \"_expo/static/js/web/data-389934e0b04cf1f976c4d57e9ef042bf.js\", \"_expo/static/js/web/entry-f8853d930a58e850f6160c8703019e58.js\", \"_expo/static/js/web/exports-1c766b6ef38d49356b7c73361c936097.js\", \"_expo/static/js/web/feedback-1468ed961bd83981634eb75bb04ae56b.js\", \"_expo/static/js/web/feeding-a1b3eddc6708a7c7e571a6164c541c9f.js\", \"_expo/static/js/web/inspect-d57ea804f7d859eb615472ef9a508960.js\", \"_expo/static/js/web/more-dc260c4e43d59db05fd22a45aeec39e6.js\", \"_expo/static/js/web/region-d94038fd0ce9e92eebeb7f3fa5c827d4.js\", \"_expo/static/js/web/sign-in-4c3cd75add4a037255097cf84fe92039.js\", \"_expo/static/js/web/terms-10580ea807bbf5f808cf6267f3463c43.js\"]")
           for s in stale:
               sp = os.path.join(out, s)
               if os.path.exists(sp):
@@ -58,7 +58,7 @@ jobs:
                   count += 1
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "954b9d692e938a85b415aed336e4545a0178da186d1d61a3e43fb9cd49c0430f"
+          expected = "0219848e83b6ad588dd0fee4b26e5b20748ccac9a19c9d02e211ae6de5c444fb"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
           print("files", count, "digest", digest, "cname", cname)
           if count != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
