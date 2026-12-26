@@ -44,7 +44,7 @@ jobs:
               assert hashlib.sha256(data).hexdigest() == info["sha256"], rel
               put(rel[len("site/"):], data)
           open(os.path.join(out, ".nojekyll"), "a").close()
-          stale = json.loads("[\"_expo/static/js/web/[id]-ede71268df6f719786ca569ef447b0ee.js\", \"_expo/static/js/web/__common-ce6f21209ce977e473e29db9170e1bb2.js\", \"_expo/static/js/web/_layout-7db9d72ce07045ede85f72b31eb43f6e.js\", \"_expo/static/js/web/_layout-b7a6436d448c15c3dcd5d5027cfd111d.js\", \"_expo/static/js/web/account-adf6ba2588327b20b2d922a801ddded6.js\", \"_expo/static/js/web/data-389934e0b04cf1f976c4d57e9ef042bf.js\", \"_expo/static/js/web/entry-f8853d930a58e850f6160c8703019e58.js\", \"_expo/static/js/web/exports-1c766b6ef38d49356b7c73361c936097.js\", \"_expo/static/js/web/feedback-1468ed961bd83981634eb75bb04ae56b.js\", \"_expo/static/js/web/feeding-a1b3eddc6708a7c7e571a6164c541c9f.js\", \"_expo/static/js/web/inspect-d57ea804f7d859eb615472ef9a508960.js\", \"_expo/static/js/web/more-dc260c4e43d59db05fd22a45aeec39e6.js\", \"_expo/static/js/web/region-d94038fd0ce9e92eebeb7f3fa5c827d4.js\", \"_expo/static/js/web/sign-in-4c3cd75add4a037255097cf84fe92039.js\", \"_expo/static/js/web/terms-10580ea807bbf5f808cf6267f3463c43.js\"]")
+          stale = json.loads("[\"_expo/static/js/web/[id]-ede71268df6f719786ca569ef447b0ee.js\", \"_expo/static/js/web/__common-ce6f21209ce977e473e29db9170e1bb2.js\", \"_expo/static/js/web/__common-dc59b3621a9e8b04b5a98eabd3fc8c33.js\", \"_expo/static/js/web/_layout-7db9d72ce07045ede85f72b31eb43f6e.js\", \"_expo/static/js/web/_layout-b7a6436d448c15c3dcd5d5027cfd111d.js\", \"_expo/static/js/web/account-adf6ba2588327b20b2d922a801ddded6.js\", \"_expo/static/js/web/data-389934e0b04cf1f976c4d57e9ef042bf.js\", \"_expo/static/js/web/entry-f8853d930a58e850f6160c8703019e58.js\", \"_expo/static/js/web/exports-1c766b6ef38d49356b7c73361c936097.js\", \"_expo/static/js/web/feedback-1468ed961bd83981634eb75bb04ae56b.js\", \"_expo/static/js/web/feeding-a1b3eddc6708a7c7e571a6164c541c9f.js\", \"_expo/static/js/web/inspect-d57ea804f7d859eb615472ef9a508960.js\", \"_expo/static/js/web/more-dc260c4e43d59db05fd22a45aeec39e6.js\", \"_expo/static/js/web/region-d94038fd0ce9e92eebeb7f3fa5c827d4.js\", \"_expo/static/js/web/sign-in-4c3cd75add4a037255097cf84fe92039.js\", \"_expo/static/js/web/terms-10580ea807bbf5f808cf6267f3463c43.js\"]")
           for s in stale:
               sp = os.path.join(out, s)
               if os.path.exists(sp):
@@ -58,7 +58,7 @@ jobs:
                   count += 1
           rows.sort()
           digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
-          expected = "0219848e83b6ad588dd0fee4b26e5b20748ccac9a19c9d02e211ae6de5c444fb"
+          expected = "de6904509066a725526b03861d72f93807fa8dd7b8d5e2e43de2015fe659c8ac"
           cname = open(os.path.join(out, "CNAME")).read().strip() if os.path.exists(os.path.join(out, "CNAME")) else ""
           print("files", count, "digest", digest, "cname", cname)
           if count != 325 or digest != expected or cname != "www.hivemindhoney.co.uk" or not os.path.exists(os.path.join(out, ".nojekyll")):
