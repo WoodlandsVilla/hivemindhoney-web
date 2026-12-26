@@ -1,0 +1,31 @@
+{
+  "name": "Hive & Heather",
+  "short_name": "Hive & Heather",
+  "description": "A free Bee Spotter guide and sightings log from Hivemind Honey.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDCE93",
+  "theme_color": "#D1A653",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
